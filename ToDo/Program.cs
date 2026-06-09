@@ -1,21 +1,3 @@
-List<Tarea> ToDo = new List<Tarea>();
-Console.Write("Ingrese la cantidad de tareas que desea cargar: ");
-int cantTareas = SolicitarCantidadDeTareas();
-CrearTareas(ToDo, cantTareas);
-MostrarTareas(ToDo);
-
-int SolicitarCantidadDeTareas()
-{
-    string? cantTareasText;
-    int cantTareas;
-    bool isValido;
-    do
-    {
-        cantTareasText = Console.ReadLine();
-        isValido = !int.TryParse(cantTareasText, out cantTareas);
-        if (!isValido)
-        {
-            Console.WriteLine("Debe ingresar una cantidad válida.");
 List<Tarea> tareasPendientes = new List<Tarea>();
 List<Tarea> tareasRealizadas = new List<Tarea>();
 
@@ -28,7 +10,22 @@ int opcion;
 
 do
 {
-    opcion = menu();
+    Console.WriteLine();
+    Console.WriteLine("===== MENÚ PRINCIPAL =====");
+    Console.WriteLine("1. Mostrar tareas pendientes");
+    Console.WriteLine("2. Marcar tarea como realizada");
+    Console.WriteLine("3. Buscar tarea pendiente por descripción");
+    Console.WriteLine("4. Mostrar todas las tareas");
+    Console.WriteLine("0. Salir");
+    Console.Write("Ingrese una opción: ");
+
+    bool opcionValida = int.TryParse(Console.ReadLine(), out opcion);
+
+    if (!opcionValida)
+    {
+        Console.WriteLine("Debe ingresar una opción válida.");
+        opcion = -1;
+    }
 
     switch (opcion)
     {
@@ -52,34 +49,6 @@ do
             MostrarTareas(tareasPendientes);
 
             Console.WriteLine();
-        }
-    } while (!isValido);
-    return cantTareas;
-}
-
-void MostrarTareas(List<Tarea> ToDo)
-{
-    foreach (var item in ToDo)
-    {
-        System.Console.WriteLine(item.Descripcion);
-    }
-}
-
-void CrearTareas(List<Tarea> ToDo, int cantTareas)
-{
-    for (int i = 0; cantTareas < i; i++)
-    {
-        Tarea miTarea = new Tarea();
-        miTarea.Descripcion = "Una descripcion";
-        miTarea.Duracion = 5;
-        miTarea.TareaID = i;
-        ToDo.Add(miTarea);
-    }
-}
-
-public class Tarea
-{
-    private int duracion;
             Console.WriteLine("TAREAS REALIZADAS:");
             MostrarTareas(tareasRealizadas);
             break;
@@ -236,28 +205,6 @@ void BuscarTareaPorDescripcion(List<Tarea> tareasPendientes)
     }
 }
 
-static int menu()
-{
-    int opcion;
-    Console.WriteLine();
-    Console.WriteLine("===== MENÚ PRINCIPAL =====");
-    Console.WriteLine("1. Mostrar tareas pendientes");
-    Console.WriteLine("2. Marcar tarea como realizada");
-    Console.WriteLine("3. Buscar tarea pendiente por descripción");
-    Console.WriteLine("4. Mostrar todas las tareas");
-    Console.WriteLine("0. Salir");
-    Console.Write("Ingrese una opción: ");
-
-    bool opcionValida = int.TryParse(Console.ReadLine(), out opcion);
-
-    if (!opcionValida)
-    {
-        Console.WriteLine("Debe ingresar una opción válida.");
-        opcion = -1;
-    }
-
-    return opcion;
-}
 
 public class Tarea
 {
@@ -278,20 +225,6 @@ public class Tarea
             }
         }
     }
-    public int Duracion
-    {
-        get => duracion;
-        set
-        {
-            if (IsDuracionValido(value))
-            {
-                duracion = value;
-            }
-        }
-    }
-    private bool IsDuracionValido(int value) => value > 10 && value < 100;
-}
-
 
     private bool IsDuracionValido(int value)
     {
